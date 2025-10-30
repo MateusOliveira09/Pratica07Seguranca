@@ -1,0 +1,13 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # A URI do emissor (issuer-uri) deve apontar para o Realm 'demo' no Keycloak.
+          # O Keycloak deve estar rodando em http://localhost:8080
+          issuer-uri: http://localhost:8080/realms/demo
+          # Para Spring Boot 3, o jwk-set-uri é geralmente inferido a partir do issuer-uri,
+          # mas pode ser explicitado se necessário:
+          # jwk-set-uri: http://localhost:8080/realms/demo/protocol/openid-connect/certs
+server:
+  port: 8081 # Porta alternativa para evitar conflito com o Keycloak (8080)
